@@ -1,0 +1,5 @@
+{
+  "name": "Copy of PackSmart AI",
+  "description": "An intelligent travel packing assistant that generates personalized checklists based on destination, weather, travel intensity, and user preferences using Gemini AI.",
+  "requestFramePermissions": []
+}
