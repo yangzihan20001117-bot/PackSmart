@@ -1,8 +1,10 @@
+export type Language = 'en' | 'zh';
+
 export enum TravelIntensity {
-  RELAXED = "Relaxed / Vacation",
-  STANDARD = "Standard / Sightseeing",
-  INTENSE = "Special Forces / Tight Schedule",
-  LIGHT = "Minimalist / Backpacking"
+  RELAXED = "RELAXED",
+  STANDARD = "STANDARD",
+  INTENSE = "INTENSE",
+  LIGHT = "LIGHT"
 }
 
 export interface TravelDetails {

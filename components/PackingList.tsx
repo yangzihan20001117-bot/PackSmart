@@ -1,16 +1,40 @@
-import React, { useState, useEffect } from "react";
-import { PackingData, PackingCategory, PackingItem } from "../types";
-import { Check, Plus, Trash2, ArrowLeft, Sun, Umbrella, Wind, Percent } from "lucide-react";
+import React, { useState } from "react";
+import { PackingData, Language } from "../types";
+import { Check, Plus, Trash2, ArrowLeft, Sun } from "lucide-react";
 
 interface PackingListProps {
   initialData: PackingData;
   onReset: () => void;
+  language: Language;
 }
 
-const PackingList: React.FC<PackingListProps> = ({ initialData, onReset }) => {
+const translations = {
+  en: {
+    back: "Plan New Trip",
+    title: "Your Packing Guide",
+    forecastTitle: "Trip Forecast & Tips",
+    addItemPlaceholder: "Add item...",
+    add: "Add",
+    cancel: "Cancel",
+    addItemBtn: "Add Item"
+  },
+  zh: {
+    back: "规划新行程",
+    title: "您的打包指南",
+    forecastTitle: "天气与出行提示",
+    addItemPlaceholder: "添加物品...",
+    add: "添加",
+    cancel: "取消",
+    addItemBtn: "添加物品"
+  }
+};
+
+const PackingList: React.FC<PackingListProps> = ({ initialData, onReset, language }) => {
   const [data, setData] = useState<PackingData>(initialData);
   const [newItemName, setNewItemName] = useState("");
   const [addingToCategory, setAddingToCategory] = useState<string | null>(null);
+
+  const t = translations[language];
 
   // Calculate progress
   const totalItems = data.categories.reduce((acc, cat) => acc + cat.items.length, 0);
@@ -76,9 +100,9 @@ const PackingList: React.FC<PackingListProps> = ({ initialData, onReset }) => {
           className="flex items-center text-gray-600 hover:text-blue-600 transition-colors"
         >
           <ArrowLeft className="w-5 h-5 mr-1" />
-          Plan New Trip
+          {t.back}
         </button>
-        <h1 className="text-2xl font-bold text-gray-800">Your Packing Guide</h1>
+        <h1 className="text-2xl font-bold text-gray-800">{t.title}</h1>
       </div>
 
       {/* Weather/Summary Card */}
@@ -88,7 +112,7 @@ const PackingList: React.FC<PackingListProps> = ({ initialData, onReset }) => {
              <Sun className="w-8 h-8 text-yellow-300" />
           </div>
           <div>
-            <h3 className="font-bold text-lg mb-2">Trip Forecast & Tips</h3>
+            <h3 className="font-bold text-lg mb-2">{t.forecastTitle}</h3>
             <p className="text-indigo-100 leading-relaxed text-sm md:text-base">
               {data.weatherSummary}
             </p>
@@ -170,7 +194,7 @@ const PackingList: React.FC<PackingListProps> = ({ initialData, onReset }) => {
                       autoFocus
                       type="text"
                       className="flex-1 px-3 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      placeholder="Add item..."
+                      placeholder={t.addItemPlaceholder}
                       value={newItemName}
                       onChange={(e) => setNewItemName(e.target.value)}
                       onKeyDown={(e) => {
@@ -182,13 +206,13 @@ const PackingList: React.FC<PackingListProps> = ({ initialData, onReset }) => {
                       onClick={() => addItem(category.id)}
                       className="bg-blue-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-blue-700"
                     >
-                      Add
+                      {t.add}
                     </button>
                     <button
                       onClick={() => setAddingToCategory(null)}
                       className="text-gray-500 px-3 py-1.5 text-sm hover:text-gray-700"
                     >
-                      Cancel
+                      {t.cancel}
                     </button>
                   </div>
                 ) : (
@@ -199,7 +223,7 @@ const PackingList: React.FC<PackingListProps> = ({ initialData, onReset }) => {
                     }}
                     className="flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium py-1"
                   >
-                    <Plus className="w-4 h-4 mr-1" /> Add Item
+                    <Plus className="w-4 h-4 mr-1" /> {t.addItemBtn}
                   </button>
                 )}
               </div>

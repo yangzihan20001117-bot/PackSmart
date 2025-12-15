@@ -1,20 +1,21 @@
 import React, { useState } from "react";
 import TravelForm from "./components/TravelForm";
 import PackingList from "./components/PackingList";
-import { TravelDetails, PackingData } from "./types";
+import { TravelDetails, PackingData, Language } from "./types";
 import { generatePackingList } from "./services/geminiService";
-import { Luggage } from "lucide-react";
+import { Luggage, Globe } from "lucide-react";
 
 const App: React.FC = () => {
   const [packingData, setPackingData] = useState<PackingData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [language, setLanguage] = useState<Language>('en');
 
   const handleFormSubmit = async (details: TravelDetails) => {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await generatePackingList(details);
+      const data = await generatePackingList(details, language);
       setPackingData(data);
     } catch (err: any) {
       setError(err.message || "Something went wrong. Please check your API key and internet connection.");
@@ -26,6 +27,10 @@ const App: React.FC = () => {
   const handleReset = () => {
     setPackingData(null);
     setError(null);
+  };
+
+  const toggleLanguage = () => {
+    setLanguage(prev => prev === 'en' ? 'zh' : 'en');
   };
 
   return (
@@ -40,6 +45,14 @@ const App: React.FC = () => {
               PackSmart AI
             </span>
           </div>
+          
+          <button 
+            onClick={toggleLanguage}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-200 hover:border-blue-500 hover:text-blue-600 transition-all text-sm font-medium text-gray-600"
+          >
+            <Globe className="w-4 h-4" />
+            {language === 'en' ? 'English' : '中文'}
+          </button>
         </div>
       </header>
 
@@ -52,15 +65,18 @@ const App: React.FC = () => {
 
         {!packingData ? (
           <div className="flex flex-col items-center justify-center min-h-[60vh]">
-            <TravelForm onSubmit={handleFormSubmit} isLoading={isLoading} />
+            <TravelForm onSubmit={handleFormSubmit} isLoading={isLoading} language={language} />
             <div className="mt-8 text-center text-sm text-gray-400 max-w-md">
               <p>
-                Powered by Gemini 2.5 Flash. We use real-time search grounding to check the weather at your destination.
+                {language === 'en' 
+                  ? "Powered by Gemini 2.5 Flash. We use real-time search grounding to check the weather at your destination."
+                  : "由 Gemini 2.5 Flash 驱动。我们使用实时搜索来查询目的地的天气信息。"
+                }
               </p>
             </div>
           </div>
         ) : (
-          <PackingList initialData={packingData} onReset={handleReset} />
+          <PackingList initialData={packingData} onReset={handleReset} language={language} />
         )}
       </main>
     </div>
